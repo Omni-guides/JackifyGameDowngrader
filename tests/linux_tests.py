@@ -1,8 +1,10 @@
 import argparse
+import io
 import json
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 from types import ModuleType
 from unittest.mock import patch
@@ -29,6 +31,15 @@ class LinuxTests(unittest.TestCase):
         self.assertEqual(fallout["versions"]["1.10.162"]["recommended_for"], ["1.10.163"])
         self.assertEqual(fallout["versions"]["1.10.982.3"]["recommended_for"], ["1.10.984"])
         self.assertEqual(fallout["versions"]["1.11.221"]["recommended_for"], ["1.11.221"])
+
+    def test_list_versions_prints_bare_version_keys(self):
+        # Jackify passes each whole line after the heading back as --version.
+        for key in cli.available_games():
+            output = io.StringIO()
+            with redirect_stdout(output):
+                cli.cmd_list_versions(argparse.Namespace(game=key))
+            lines = [line.strip() for line in output.getvalue().splitlines()[1:]]
+            self.assertCountEqual(lines, cli.load_game(key)["versions"])
 
     def test_fallout_manifest_selection_is_language_and_dlc_aware(self):
         with tempfile.TemporaryDirectory() as directory:

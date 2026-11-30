@@ -366,7 +366,7 @@ Depot downloads are removed after success and retained after failure so the oper
 Build local release files in the workspace-level `../dist/` directory:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-release.ps1 -Version 0.2.6
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-release.ps1 -Version 0.2.7
 ```
 
 ## License

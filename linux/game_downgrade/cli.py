@@ -163,9 +163,9 @@ def cmd_list_games(_args: argparse.Namespace) -> int:
 def cmd_list_versions(args: argparse.Namespace) -> int:
     _key, game = _resolve_game(args)
     print(f"Available downgrade targets for {game['name']}:")
+    # Jackify passes each line back as --version, so print the bare key only.
     for key in _newest_versions_first(game["versions"]):
-        note = game["versions"][key].get("note")
-        print(f"  {key}{f' - {note}' if note else ''}")
+        print(f"  {key}")
     return 0
 
 
